@@ -16,14 +16,16 @@ import {
   ChatBubbleOutlineOutlined,
   HelpOutlineOutlined,
 } from '@mui/icons-material';
+import { useState } from 'react';
 import { vendorProfile } from '../mockData';
-
+import { motion, AnimatePresence } from 'framer-motion';
 export default function TopNavbar({
   activeTab,
   onMenuClick,
   unreadNotificationsCount,
   onNotificationBellClick,
 }) {
+  const [searchFocused, setSearchFocused] = useState(false);
 
   // Get Page Title & Subtitle based on active tab
   const getHeaderDetails = () => {
@@ -79,12 +81,22 @@ export default function TopNavbar({
           </IconButton>
           
           <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-            <Typography variant="h5" sx={{ fontWeight: 700, color: 'text.primary', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
-              {title}
-            </Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, fontSize: '0.825rem' }}>
-              {subtitle}
-            </Typography>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Typography variant="h5" sx={{ fontWeight: 700, color: 'text.primary', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
+                  {title}
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, fontSize: '0.825rem' }}>
+                  {subtitle}
+                </Typography>
+              </motion.div>
+            </AnimatePresence>
           </Box>
         </Box>
 
@@ -92,34 +104,42 @@ export default function TopNavbar({
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 2 } }}>
           
           {/* Search Box */}
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              backgroundColor: '#f8fafc',
-              borderRadius: 2.5,
-              px: 2,
-              py: 0.75,
-              width: { xs: 140, sm: 220, md: 280 },
-              border: '1px solid #f1f5f9',
-              '&:focus-within': {
-                borderColor: 'primary.light',
-                backgroundColor: '#ffffff',
-                boxShadow: '0 0 0 3px rgba(79, 70, 229, 0.08)',
-              },
-            }}
+          <motion.div
+            animate={{ width: searchFocused ? 280 : 220 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            style={{ display: 'flex', overflow: 'hidden' }}
           >
-            <SearchIcon sx={{ color: 'text.secondary', mr: 1, fontSize: 20 }} />
-            <InputBase
-              placeholder="Search contracts, stock..."
+            <Box
               sx={{
-                fontSize: '0.875rem',
-                color: 'text.primary',
+                display: 'flex',
+                alignItems: 'center',
+                backgroundColor: '#f8fafc',
+                borderRadius: 2.5,
+                px: 2,
+                py: 0.75,
                 width: '100%',
-                fontWeight: 500,
+                border: '1px solid #f1f5f9',
+                '&:focus-within': {
+                  borderColor: 'primary.light',
+                  backgroundColor: '#ffffff',
+                  boxShadow: '0 0 0 3px rgba(79, 70, 229, 0.08)',
+                },
               }}
-            />
-          </Box>
+            >
+              <SearchIcon sx={{ color: 'text.secondary', mr: 1, fontSize: 20 }} />
+              <InputBase
+                placeholder="Search contracts, stock..."
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setSearchFocused(false)}
+                sx={{
+                  fontSize: '0.875rem',
+                  color: 'text.primary',
+                  width: '100%',
+                  fontWeight: 500,
+                }}
+              />
+            </Box>
+          </motion.div>
 
           {/* Action Buttons */}
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
@@ -164,13 +184,18 @@ export default function TopNavbar({
                   '&:hover': { backgroundColor: '#f8fafc', color: 'primary.main' },
                 }}
               >
-                <Badge
-                  badgeContent={unreadNotificationsCount}
-                  color="error"
-                  slotProps={{ badge: { style: { fontSize: '0.65rem' } } }}
+                <motion.div
+                  animate={unreadNotificationsCount > 0 ? { scale: [1, 1.15, 1] } : { scale: 1 }}
+                  transition={{ duration: 0.6 }}
                 >
-                  <NotificationsOutlined fontSize="small" />
-                </Badge>
+                  <Badge
+                    badgeContent={unreadNotificationsCount}
+                    color="error"
+                    slotProps={{ badge: { style: { fontSize: '0.65rem' } } }}
+                  >
+                    <NotificationsOutlined fontSize="small" />
+                  </Badge>
+                </motion.div>
               </IconButton>
             </Tooltip>
           </Box>

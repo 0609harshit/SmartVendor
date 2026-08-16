@@ -7,6 +7,9 @@ import {
   CampaignOutlined,
   SendOutlined,
 } from '@mui/icons-material';
+import { motion } from 'framer-motion';
+import { hover, tap } from '../motion';
+import { StaggerGroup, StaggerItem } from '../AnimatedComponents';
 
 const actions = [
   {
@@ -72,10 +75,16 @@ export default function QuickActions(props) {
         sx={{ pb: 1 }}
       />
       <CardContent sx={{ p: 2 }}>
-        <Grid container spacing={2}>
-          {actions.map((act) => (
-            <Grid item xs={6} sm={4} key={act.id}>
-              <Button
+        <StaggerGroup staggerDelay={0.1}>
+          <Grid container spacing={2}>
+            {actions.map((act) => (
+              <StaggerItem key={act.id}>
+                <Grid item xs={6} sm={4}>
+                  <motion.div
+                    whileHover={hover.action}
+                    whileTap={tap.button}
+                  >
+                    <Button
                 variant="outlined"
                 fullWidth
                 onClick={props[act.handlerKey]}
@@ -127,9 +136,12 @@ export default function QuickActions(props) {
                   {act.caption}
                 </Typography>
               </Button>
-            </Grid>
-          ))}
-        </Grid>
+                  </motion.div>
+                </Grid>
+              </StaggerItem>
+            ))}
+          </Grid>
+        </StaggerGroup>
       </CardContent>
     </Card>
   );

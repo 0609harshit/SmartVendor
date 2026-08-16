@@ -15,6 +15,7 @@ import {
   Alert,
 } from '@mui/material';
 import { ArrowForward, WarningAmber } from '@mui/icons-material';
+import { motion, AnimatePresence } from 'framer-motion';
 import { lendingActivities } from '../mockData';
 
 // Helper to style lending status chips
@@ -54,8 +55,15 @@ export default function LendingActivity({ setActiveTab }) {
       
       <CardContent sx={{ p: 0, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
         {/* Proactive Overdue Alert Panel */}
-        {overdueActivity && (
-          <Box sx={{ px: 2, pb: 2 }}>
+        <AnimatePresence>
+          {overdueActivity && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              transition={{ duration: 0.4 }}
+              exit={{ opacity: 0, height: 0 }}
+            >
+              <Box sx={{ px: 2, pb: 2 }}>
             <Alert
               severity="error"
               icon={<WarningAmber fontSize="small" />}
@@ -88,7 +96,9 @@ export default function LendingActivity({ setActiveTab }) {
               </Box>
             </Alert>
           </Box>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Lending Table */}
         <TableContainer sx={{ flexGrow: 1, overflowX: 'auto' }}>
@@ -104,12 +114,16 @@ export default function LendingActivity({ setActiveTab }) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {displayActivities.map((act) => (
+              {displayActivities.map((act, index) => (
                 <TableRow
                   key={act.id}
+                  component={motion.tr}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
+                  whileHover={{ backgroundColor: '#f8fafc' }}
                   sx={{
                     '&:last-child td, &:last-child th': { border: 0 },
-                    '&:hover': { backgroundColor: '#f8fafc' },
                     backgroundColor: act.status === 'Overdue' ? 'rgba(239, 68, 68, 0.01)' : 'transparent',
                   }}
                 >

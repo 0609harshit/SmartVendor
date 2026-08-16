@@ -9,6 +9,7 @@ import QuickActions from '../components/QuickActions';
 import SmartSuggestions from '../components/SmartSuggestions';
 import NotificationsPanel from '../components/NotificationsPanel';
 import StockOverview from '../components/StockOverview';
+import { PageTransition, AnimatedSection } from '../AnimatedComponents';
 
 export default function Dashboard({
   setActiveTab,
@@ -24,18 +25,24 @@ export default function Dashboard({
   onSendNotification,
 }) {
   return (
+    <PageTransition>
     <Box sx={{ width: '100%' }}>
       {/* 1. Welcome / Hero Section */}
-      <WelcomeBanner onAddProduct={onAddProduct} onLendProduct={onLendProduct} />
+      <AnimatedSection delay={0}>
+        <WelcomeBanner onAddProduct={onAddProduct} onLendProduct={onLendProduct} />
+      </AnimatedSection>
 
       {/* 2. Business Overview Summary Cards */}
-      <OverviewCards />
+      <AnimatedSection delay={0.08}>
+        <OverviewCards />
+      </AnimatedSection>
 
       {/* 3. Main Dashboard Columns */}
       <Grid container spacing={3}>
         
         {/* Left Side: Inventory, Lending, Payments and Schemes */}
         <Grid item xs={12} lg={8}>
+          <AnimatedSection delay={0.15} style={{ height: '100%' }}>
           <Stack spacing={3}>
             
             {/* Inventory Table Widget */}
@@ -55,10 +62,12 @@ export default function Dashboard({
             </Grid>
 
           </Stack>
+          </AnimatedSection>
         </Grid>
 
         {/* Right Side: Quick Actions, AI Smart Suggestions, Alerts, Stock Glance */}
         <Grid item xs={12} lg={4}>
+          <AnimatedSection delay={0.22} style={{ height: '100%' }}>
           <Stack spacing={3}>
             
             {/* Quick Actions Panel */}
@@ -85,9 +94,11 @@ export default function Dashboard({
             <StockOverview />
 
           </Stack>
+          </AnimatedSection>
         </Grid>
 
       </Grid>
     </Box>
+    </PageTransition>
   );
 }

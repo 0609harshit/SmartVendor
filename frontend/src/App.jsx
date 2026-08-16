@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, forwardRef } from 'react';
 import {
   ThemeProvider,
   CssBaseline,
@@ -18,11 +18,15 @@ import {
   Snackbar,
   Alert as MuiAlert,
   Grid,
+  Slide,
+  Fade,
 } from '@mui/material';
+import { motion } from 'framer-motion';
 import theme from './theme';
 import Navigate from './components/Navigate';
 import Dashboard from './pages/Dashboard';
 import { initialNotifications, inventoryItems, lendingActivities, paymentStats, festivalSchemes } from './mockData';
+
 import {
   Add,
   ArrowBack,
@@ -32,6 +36,16 @@ import {
   SwapHorizOutlined,
   CelebrationOutlined,
 } from '@mui/icons-material';
+
+// Premium dialog transition: Fade + subtle scale
+const DialogTransition = forwardRef(function DialogTransition(props, ref) {
+  return <Fade ref={ref} {...props} timeout={{ enter: 250, exit: 180 }} />;
+});
+
+// Snackbar slides up from bottom
+const SnackbarTransition = forwardRef(function SnackbarTransition(props, ref) {
+  return <Slide direction="up" ref={ref} {...props} timeout={{ enter: 300, exit: 200 }} />;
+});
 
 // Helper to generate unique IDs outside the render loop
 const generateUniqueId = () => {
@@ -354,6 +368,11 @@ export default function App() {
     }
 
     return (
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      >
       <Paper sx={{ p: 4, borderRadius: 4, boxShadow: '0 4px 10px rgba(0,0,0,0.01)' }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3, flexWrap: 'wrap', gap: 2 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -394,6 +413,7 @@ export default function App() {
           </table>
         </Box>
       </Paper>
+      </motion.div>
     );
   };
 
@@ -413,7 +433,7 @@ export default function App() {
       {/* ==================================================== */}
       {/* 1. DIALOG MODAL: ADD PRODUCT                         */}
       {/* ==================================================== */}
-      <Dialog open={dialogs.addProduct} onClose={() => toggleDialog('addProduct', false)} maxWidth="sm" fullWidth>
+      <Dialog open={dialogs.addProduct} onClose={() => toggleDialog('addProduct', false)} maxWidth="sm" fullWidth TransitionComponent={DialogTransition}>
         <form onSubmit={handleAddProductSubmit}>
           <DialogTitle sx={{ fontWeight: 800 }}>Add Product to Catalog</DialogTitle>
           <DialogContent dividers sx={{ py: 3 }}>
@@ -484,7 +504,7 @@ export default function App() {
       {/* ==================================================== */}
       {/* 2. DIALOG MODAL: LEND PRODUCT                        */}
       {/* ==================================================== */}
-      <Dialog open={dialogs.lendProduct} onClose={() => toggleDialog('lendProduct', false)} maxWidth="sm" fullWidth>
+      <Dialog open={dialogs.lendProduct} onClose={() => toggleDialog('lendProduct', false)} maxWidth="sm" fullWidth TransitionComponent={DialogTransition}>
         <form onSubmit={handleLendProductSubmit}>
           <DialogTitle sx={{ fontWeight: 800 }}>Create Lending Agreement</DialogTitle>
           <DialogContent dividers sx={{ py: 3 }}>
@@ -556,7 +576,7 @@ export default function App() {
       {/* ==================================================== */}
       {/* 3. DIALOG MODAL: RECORD PAYMENT                      */}
       {/* ==================================================== */}
-      <Dialog open={dialogs.recordPayment} onClose={() => toggleDialog('recordPayment', false)} maxWidth="xs" fullWidth>
+      <Dialog open={dialogs.recordPayment} onClose={() => toggleDialog('recordPayment', false)} maxWidth="xs" fullWidth TransitionComponent={DialogTransition}>
         <form onSubmit={handleRecordPaymentSubmit}>
           <DialogTitle sx={{ fontWeight: 800 }}>Record Payment Receipt</DialogTitle>
           <DialogContent dividers sx={{ py: 3 }}>
@@ -612,7 +632,7 @@ export default function App() {
       {/* ==================================================== */}
       {/* 4. DIALOG MODAL: UPDATE STOCK                        */}
       {/* ==================================================== */}
-      <Dialog open={dialogs.updateStock} onClose={() => toggleDialog('updateStock', false)} maxWidth="xs" fullWidth>
+      <Dialog open={dialogs.updateStock} onClose={() => toggleDialog('updateStock', false)} maxWidth="xs" fullWidth TransitionComponent={DialogTransition}>
         <form onSubmit={handleUpdateStockSubmit}>
           <DialogTitle sx={{ fontWeight: 800 }}>Update Inventory Count</DialogTitle>
           <DialogContent dividers sx={{ py: 3 }}>
@@ -662,7 +682,7 @@ export default function App() {
       {/* ==================================================== */}
       {/* 5. DIALOG MODAL: CREATE SCHEME                       */}
       {/* ==================================================== */}
-      <Dialog open={dialogs.createScheme} onClose={() => toggleDialog('createScheme', false)} maxWidth="sm" fullWidth>
+      <Dialog open={dialogs.createScheme} onClose={() => toggleDialog('createScheme', false)} maxWidth="sm" fullWidth TransitionComponent={DialogTransition}>
         <form onSubmit={handleCreateSchemeSubmit}>
           <DialogTitle sx={{ fontWeight: 800 }}>Create Festival Scheme Offer</DialogTitle>
           <DialogContent dividers sx={{ py: 3 }}>
@@ -717,7 +737,7 @@ export default function App() {
       {/* ==================================================== */}
       {/* 6. DIALOG MODAL: SEND NOTIFICATION                   */}
       {/* ==================================================== */}
-      <Dialog open={dialogs.sendNotification} onClose={() => toggleDialog('sendNotification', false)} maxWidth="xs" fullWidth>
+      <Dialog open={dialogs.sendNotification} onClose={() => toggleDialog('sendNotification', false)} maxWidth="xs" fullWidth TransitionComponent={DialogTransition}>
         <form onSubmit={handleSendNotificationSubmit}>
           <DialogTitle sx={{ fontWeight: 800 }}>Broadcast Message Alerts</DialogTitle>
           <DialogContent dividers sx={{ py: 3 }}>
@@ -768,6 +788,7 @@ export default function App() {
         autoHideDuration={4000}
         onClose={handleCloseSnackbar}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+        TransitionComponent={SnackbarTransition}
       >
         <MuiAlert
           onClose={handleCloseSnackbar}

@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardContent, Typography, Box, LinearProgress, Stack } from '@mui/material';
+import { Card, CardHeader, CardContent, Typography, Box, Stack } from '@mui/material';
 import {
   BuildOutlined,
   BoltOutlined,
@@ -7,6 +7,9 @@ import {
   HandymanOutlined,
 } from '@mui/icons-material';
 import { stockOverviewData } from '../mockData';
+import { AnimatedProgressBar, StaggerGroup, StaggerItem } from '../AnimatedComponents';
+import { motion } from 'framer-motion';
+
 
 const iconMap = {
   'Build': <BuildOutlined fontSize="small" />,
@@ -42,12 +45,16 @@ export default function StockOverview() {
         sx={{ pb: 1 }}
       />
       <CardContent sx={{ p: 2.5 }}>
-        <Stack spacing={2.5}>
-          {stockOverviewData.map((item) => {
-            const progressColor = getStatusColor(item.status);
-            
-            return (
-              <Box key={item.id}>
+        <StaggerGroup>
+          <Stack spacing={2.5}>
+            {stockOverviewData.map((item) => {
+              const progressColor = getStatusColor(item.status);
+              const barColor = progressColor === 'success' ? '#10b981' : progressColor === 'warning' ? '#fbbf24' : '#f87171';
+              
+              return (
+                <StaggerItem key={item.id}>
+                  <motion.div whileHover={{ backgroundColor: 'rgba(0,0,0,0.02)' }} style={{ borderRadius: 8, padding: 4 }}>
+                    <Box>
                 {/* Header info */}
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -88,30 +95,20 @@ export default function StockOverview() {
                 {/* Progress bar */}
                 <Box sx={{ width: '100%', display: 'flex', alignItems: 'center', gap: 1 }}>
                   <Box sx={{ flexGrow: 1 }}>
-                    <LinearProgress
-                      variant="determinate"
+                    <AnimatedProgressBar
                       value={item.percentage}
-                      color={progressColor}
-                      sx={{
-                        height: 8,
-                        borderRadius: 4,
-                        backgroundColor: '#f1f5f9',
-                        '& .MuiLinearProgress-bar': {
-                          borderRadius: 4,
-                          background: progressColor === 'success' 
-                            ? 'linear-gradient(90deg, #10b981 0%, #059669 100%)'
-                            : progressColor === 'warning'
-                            ? 'linear-gradient(90deg, #fbbf24 0%, #d97706 100%)'
-                            : 'linear-gradient(90deg, #f87171 0%, #dc2626 100%)',
-                        },
-                      }}
+                      color={barColor}
+                      bgColor="#f1f5f9"
                     />
                   </Box>
                 </Box>
-              </Box>
-            );
-          })}
-        </Stack>
+                    </Box>
+                  </motion.div>
+                </StaggerItem>
+              );
+            })}
+          </Stack>
+        </StaggerGroup>
       </CardContent>
     </Card>
   );

@@ -1,6 +1,13 @@
-/* Custom Google Fonts & CSS Resets for Smart Vendor Dashboard */
+/* ================================================================== */
+/*  Smart Vendor — Global Styles & Motion Foundations                  */
+/* ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/*  CSS Custom Properties                                              */
+/* ------------------------------------------------------------------ */
 :root {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   color-scheme: light;
@@ -10,8 +17,18 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Motion timing tokens */
+  --motion-fast: 0.15s;
+  --motion-standard: 0.3s;
+  --motion-emphasis: 0.45s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+/* ------------------------------------------------------------------ */
+/*  Base Resets                                                        */
+/* ------------------------------------------------------------------ */
 body {
   margin: 0;
   padding: 0;
@@ -28,32 +45,115 @@ body {
   flex-direction: column;
 }
 
-/* Custom Scrollbar Styles for a premium SaaS look */
+/* ------------------------------------------------------------------ */
+/*  Premium Scrollbar                                                  */
+/* ------------------------------------------------------------------ */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-/* Smooth animations for interactive elements */
+/* Hide scrollbar until hover for cleaner look */
+*:not(:hover)::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Global Transition Defaults                                         */
+/* ------------------------------------------------------------------ */
 * {
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   box-sizing: border-box;
 }
 
-/* Utility to prevent text selection on icons/buttons */
+/* Only apply default transitions to interactive elements, not everything */
+button,
+a,
+input,
+select,
+textarea,
+.MuiChip-root,
+.MuiIconButton-root,
+.MuiListItemButton-root {
+  transition: background-color var(--motion-fast) var(--ease-out),
+              border-color var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out),
+              color var(--motion-fast) var(--ease-out);
+}
+
+/* Card-level transitions */
+.MuiCard-root {
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-standard) var(--ease-out),
+              border-color var(--motion-standard) var(--ease-out) !important;
+}
+
 button, a {
   user-select: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Accessible Focus States                                            */
+/* ------------------------------------------------------------------ */
+*:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reduced Motion Respect                                             */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Smooth Scroll                                                      */
+/* ------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ------------------------------------------------------------------ */
+/*  MUI Dialog Premium Transition Override                              */
+/* ------------------------------------------------------------------ */
+.MuiDialog-root .MuiBackdrop-root {
+  backdrop-filter: blur(4px);
+  background-color: rgba(15, 23, 42, 0.4) !important;
+  transition: opacity var(--motion-standard) var(--ease-out) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Snackbar / Toast slide-in polish                                   */
+/* ------------------------------------------------------------------ */
+.MuiSnackbar-root {
+  transition: transform var(--motion-standard) var(--ease-out) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Table Row Hover – consistent across app                            */
+/* ------------------------------------------------------------------ */
+.MuiTableRow-root:not(.MuiTableRow-head):hover {
+  background-color: #f8fafc !important;
+  transition: background-color var(--motion-fast) var(--ease-out);
 }

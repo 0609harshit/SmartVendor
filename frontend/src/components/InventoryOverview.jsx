@@ -10,10 +10,12 @@ import {
   TableRow,
   Chip,
   Button,
-  Box,
   Typography,
+  Box,
 } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
+import { motion } from 'framer-motion';
+
 import { inventoryItems } from '../mockData';
 
 // Helper to determine chip colors
@@ -58,12 +60,16 @@ export default function InventoryOverview({ setActiveTab }) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {displayItems.map((item) => (
+              {displayItems.map((item, index) => (
                 <TableRow
                   key={item.id}
+                  component={motion.tr}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
+                  whileHover={{ backgroundColor: '#f8fafc' }}
                   sx={{
                     '&:last-child td, &:last-child th': { border: 0 },
-                    '&:hover': { backgroundColor: '#f8fafc' },
                   }}
                 >
                   <TableCell component="th" scope="row" sx={{ fontWeight: 600 }}>

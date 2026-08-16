@@ -116,10 +116,10 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 16, // 16px corner radius for modern cards
-          border: '1px solid #f1f5f9', // Slate 100 minimal border
+          borderRadius: 16,
+          border: '1px solid #f1f5f9',
           boxShadow: '0px 4px 6px -1px rgba(15, 23, 42, 0.03), 0px 2px 4px -2px rgba(15, 23, 42, 0.03)',
-          transition: 'transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out',
+          transition: 'transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
         },
       },
     },
@@ -131,6 +131,7 @@ const theme = createTheme({
         root: {
           borderRadius: 8,
           padding: '8px 16px',
+          transition: 'all 0.15s cubic-bezier(0.22, 1, 0.36, 1)',
         },
         containedPrimary: {
           background: 'linear-gradient(135deg, #4f46e5 0%, #4338ca 100%)',
@@ -158,6 +159,47 @@ const theme = createTheme({
         root: {
           fontWeight: 600,
           borderRadius: 6,
+          transition: 'all 0.15s cubic-bezier(0.22, 1, 0.36, 1)',
+        },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 16,
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.15)',
+        },
+      },
+    },
+    MuiTooltip: {
+      defaultProps: {
+        arrow: true,
+        enterDelay: 400,
+        leaveDelay: 100,
+      },
+      styleOverrides: {
+        tooltip: {
+          borderRadius: 8,
+          fontSize: '0.75rem',
+          fontWeight: 500,
+          padding: '6px 12px',
+        },
+      },
+    },
+    MuiMenu: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 12,
+          boxShadow: '0 10px 40px rgba(0, 0, 0, 0.08)',
+          border: '1px solid #f1f5f9',
+        },
+      },
+    },
+    MuiDrawer: {
+      styleOverrides: {
+        paper: {
+          borderRight: 'none',
+          boxShadow: '4px 0 24px rgba(0, 0, 0, 0.05)',
         },
       },
     },
@@ -165,3 +207,4 @@ const theme = createTheme({
 });
 
 export default theme;
+

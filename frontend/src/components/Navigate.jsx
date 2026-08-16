@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Box, Drawer } from '@mui/material';
 import Sidebar from './Sidebar';
 import TopNavbar from './TopNavbar';
+import { AnimatePresence } from 'framer-motion';
+import { PageTransition } from '../AnimatedComponents';
 
 export default function Navigate({
   children,
@@ -85,7 +87,11 @@ export default function Navigate({
             mx: 'auto',
           }}
         >
-          {children}
+          <AnimatePresence mode="wait">
+            <PageTransition key={activeTab}>
+              {children}
+            </PageTransition>
+          </AnimatePresence>
         </Box>
       </Box>
     </Box>

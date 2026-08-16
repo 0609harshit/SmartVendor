@@ -25,8 +25,8 @@ import {
   StorefrontOutlined,
 } from '@mui/icons-material';
 import { vendorProfile } from '../mockData';
-
-const menuItems = [
+import { motion } from 'framer-motion';
+import { timing } from '../motion';const menuItems = [
   { text: 'Dashboard', icon: <DashboardOutlined />, id: 'Dashboard' },
   { text: 'Products', icon: <CategoryOutlined />, id: 'Products' },
   { text: 'Lending', icon: <SwapHorizOutlined />, id: 'Lending' },
@@ -48,6 +48,10 @@ export default function Sidebar({ activeTab, setActiveTab, onCloseMobile }) {
 
   return (
     <Box
+      component={motion.div}
+      initial={{ x: -20, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       sx={{
         width: 280,
         height: '100%',
@@ -99,17 +103,35 @@ export default function Sidebar({ activeTab, setActiveTab, onCloseMobile }) {
           {menuItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
-              <ListItem key={item.id} disablePadding sx={{ mb: 0.5 }}>
+              <ListItem key={item.id} disablePadding sx={{ mb: 0.5, position: 'relative' }}>
+                {isActive && (
+                  <motion.div
+                    layoutId="sidebar-active-indicator"
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      backgroundColor: 'rgba(79, 70, 229, 0.06)',
+                      borderRadius: 8,
+                      borderLeft: '3px solid #4f46e5',
+                      zIndex: 0,
+                    }}
+                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                  />
+                )}
                 <ListItemButton
                   onClick={() => handleItemClick(item.id)}
                   sx={{
                     borderRadius: 2,
                     py: 1.25,
                     px: 2,
-                    backgroundColor: isActive ? 'rgba(79, 70, 229, 0.06)' : 'transparent',
+                    backgroundColor: 'transparent',
                     color: isActive ? 'primary.main' : 'text.secondary',
+                    zIndex: 1,
                     '&:hover': {
-                      backgroundColor: isActive ? 'rgba(79, 70, 229, 0.08)' : '#f8fafc',
+                      backgroundColor: isActive ? 'transparent' : '#f8fafc',
                       color: isActive ? 'primary.main' : 'text.primary',
                       '& .MuiListItemIcon-root': {
                         color: isActive ? 'primary.main' : 'text.primary',
@@ -124,7 +146,12 @@ export default function Sidebar({ activeTab, setActiveTab, onCloseMobile }) {
                       transition: 'color 0.2s',
                     }}
                   >
-                    {item.icon}
+                    <motion.span
+                      whileHover={{ x: 2 }}
+                      transition={{ duration: timing.fast }}
+                    >
+                      {item.icon}
+                    </motion.span>
                   </ListItemIcon>
                   <ListItemText
                     primary={item.text}

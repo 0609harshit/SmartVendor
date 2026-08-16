@@ -9,6 +9,9 @@ import {
   ArrowDownward,
 } from '@mui/icons-material';
 import { overviewStats } from '../mockData';
+import { AnimatedCounter, StaggerGroup, StaggerItem } from '../AnimatedComponents';
+import { motion } from 'framer-motion';
+import { hover, tap } from '../motion';
 
 const iconMap = {
   'products-listed': <Inventory2Outlined sx={{ fontSize: 24 }} />,
@@ -19,9 +22,29 @@ const iconMap = {
 };
 
 export default function OverviewCards() {
+  const enrichedStats = overviewStats.map(stat => {
+    let rawValue, formatter;
+    if (stat.id === 'products-listed') {
+      rawValue = 248; formatter = (v) => Math.round(v).toString();
+    } else if (stat.id === 'currently-lent') {
+      rawValue = 36; formatter = (v) => Math.round(v).toString();
+    } else if (stat.id === 'inventory-value') {
+      rawValue = 8.42; formatter = (v) => '₹' + v.toFixed(2) + 'L';
+    } else if (stat.id === 'pending-payments') {
+      rawValue = 42500; formatter = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+    } else if (stat.id === 'total-revenue') {
+      rawValue = 3.86; formatter = (v) => '₹' + v.toFixed(2) + 'L';
+    } else {
+      rawValue = parseFloat(stat.value.replace(/[^0-9.]/g, '')) || 0;
+      formatter = () => stat.value;
+    }
+    return { ...stat, rawValue, formatter };
+  });
+
   return (
+    <StaggerGroup>
     <Grid container spacing={3} sx={{ mb: 4 }}>
-      {overviewStats.map((stat) => {
+      {enrichedStats.map((stat) => {
         const isTrendUp = stat.trend === 'up';
         const isPendingPayments = stat.id === 'pending-payments';
         // Note: For pending payments, a downward trend is positive, upward is negative
@@ -31,6 +54,8 @@ export default function OverviewCards() {
         
         return (
           <Grid item xs={12} sm={6} md={4} lg={2.4} key={stat.id}>
+            <StaggerItem style={{ height: '100%' }}>
+              <motion.div whileHover={hover.card} whileTap={tap.card} style={{ height: '100%' }}>
             <Card
               sx={{
                 height: '100%',
@@ -93,12 +118,12 @@ export default function OverviewCards() {
                     fontWeight: 800,
                     color: 'text.primary',
                     lineHeight: 1.1,
-                    mb: 1,
-                    letterSpacing: '-0.02em',
-                  }}
-                >
-                  {stat.value}
-                </Typography>
+                  mb: 1,
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                <AnimatedCounter value={stat.rawValue} formatter={stat.formatter} />
+              </Typography>
 
                 <Typography
                   variant="caption"
@@ -113,9 +138,12 @@ export default function OverviewCards() {
                 </Typography>
               </CardContent>
             </Card>
+            </motion.div>
+            </StaggerItem>
           </Grid>
         );
       })}
     </Grid>
+    </StaggerGroup>
   );
 }

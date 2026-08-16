@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { timing, ease } from '../motion';
 import {
   Card,
   CardHeader,
@@ -136,33 +138,59 @@ export default function NotificationsPanel({
       </Box>
 
       <CardContent sx={{ p: 0, flexGrow: 1, overflowY: 'auto', maxHeight: 350 }}>
-        {tabValue === 0 ? (
-          /* Notifications Tab */
-          notificationList.length === 0 ? (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tabValue}
+            initial={{ opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -5 }}
+            transition={{ duration: timing.standard, ease: ease.out }}
+            style={{ height: '100%' }}
+          >
+            {tabValue === 0 ? (
+              /* Notifications Tab */
+              notificationList.length === 0 ? (
             <Box sx={{ p: 4, textAlign: 'center' }}>
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 No notifications to display
               </Typography>
             </Box>
           ) : (
-            <List disablePadding>
-              {notificationList.map((item) => {
-                const iconDetails = getNotificationIcon(item.category);
-                return (
-                  <ListItem
+              <List disablePadding>
+                <AnimatePresence initial={false}>
+                  {notificationList.map((item) => {
+                    const iconDetails = getNotificationIcon(item.category);
+                    return (
+                      <motion.div
+                        key={item.id}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, height: 0, marginBottom: 0 }}
+                        transition={{ duration: 0.25 }}
+                      >
+                        <ListItem
                     key={item.id}
                     secondaryAction={
-                      !item.read && (
-                        <IconButton
-                          edge="end"
-                          aria-label="mark read"
-                          size="small"
-                          onClick={() => onMarkRead(item.id)}
-                          sx={{ color: 'success.main' }}
-                        >
-                          <CheckCircleOutlined fontSize="small" />
-                        </IconButton>
-                      )
+                      <AnimatePresence>
+                        {!item.read && (
+                          <motion.div
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.5 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <IconButton
+                              edge="end"
+                              aria-label="mark read"
+                              size="small"
+                              onClick={() => onMarkRead(item.id)}
+                              sx={{ color: 'success.main' }}
+                            >
+                              <CheckCircleOutlined fontSize="small" />
+                            </IconButton>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     }
                     sx={{
                       borderBottom: '1px solid #f8fafc',
@@ -209,11 +237,13 @@ export default function NotificationsPanel({
                           {item.time} {!item.read && '• Unread'}
                         </Typography>
                       }
-                    />
-                  </ListItem>
-                );
-              })}
-            </List>
+                        />
+                      </ListItem>
+                    </motion.div>
+                  );
+                })}
+                </AnimatePresence>
+              </List>
           )
         ) : (
           /* Alerts Tab */
@@ -225,23 +255,40 @@ export default function NotificationsPanel({
             </Box>
           ) : (
             <List disablePadding>
-              {alertList.map((item) => {
-                const iconDetails = getAlertIcon(item.category);
-                return (
-                  <ListItem
+              <AnimatePresence initial={false}>
+                {alertList.map((item) => {
+                  const iconDetails = getAlertIcon(item.category);
+                  return (
+                    <motion.div
+                      key={item.id}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, height: 0, marginBottom: 0 }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      <ListItem
                     key={item.id}
                     secondaryAction={
-                      !item.read && (
-                        <IconButton
-                          edge="end"
-                          aria-label="mark read"
-                          size="small"
-                          onClick={() => onMarkRead(item.id)}
-                          sx={{ color: 'success.main' }}
-                        >
-                          <CheckCircleOutlined fontSize="small" />
-                        </IconButton>
-                      )
+                      <AnimatePresence>
+                        {!item.read && (
+                          <motion.div
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.5 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <IconButton
+                              edge="end"
+                              aria-label="mark read"
+                              size="small"
+                              onClick={() => onMarkRead(item.id)}
+                              sx={{ color: 'success.main' }}
+                            >
+                              <CheckCircleOutlined fontSize="small" />
+                            </IconButton>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     }
                     sx={{
                       borderBottom: '1px solid #f8fafc',
@@ -288,13 +335,17 @@ export default function NotificationsPanel({
                           {item.time} {!item.read && '• Urgent'}
                         </Typography>
                       }
-                    />
-                  </ListItem>
-                );
-              })}
-            </List>
-          )
-        )}
+                        />
+                      </ListItem>
+                    </motion.div>
+                  );
+                })}
+                </AnimatePresence>
+              </List>
+            )
+          )}
+          </motion.div>
+        </AnimatePresence>
       </CardContent>
     </Card>
   );

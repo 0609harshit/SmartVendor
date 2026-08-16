@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import {
   Card,
   CardHeader,
@@ -25,6 +27,9 @@ import { paymentStats } from '../mockData';
 
 export default function PaymentOverview({ setActiveTab }) {
   const { totalReceived, pendingAmount, overdueAmount, transactions, chartData } = paymentStats;
+
+  const svgRef = useRef(null);
+  const isInView = useInView(svgRef, { once: true, margin: "-50px" });
 
   // Render SVG chart path coordinates
   // Width of viewBox is 500, Height is 150
@@ -108,6 +113,7 @@ export default function PaymentOverview({ setActiveTab }) {
           </Box>
           
           <Box
+            ref={svgRef}
             sx={{
               height: 160,
               width: '100%',
@@ -131,15 +137,41 @@ export default function PaymentOverview({ setActiveTab }) {
               <line x1="40" y1="130" x2="460" y2="130" stroke="#cbd5e1" strokeWidth="1" />
 
               {/* Gradient Shaded Area */}
-              <path d={areaD} fill="url(#chart-area-grad)" />
+              <motion.path 
+                d={areaD} 
+                fill="url(#chart-area-grad)" 
+                initial={{ opacity: 0 }} 
+                animate={isInView ? { opacity: 1 } : { opacity: 0 }} 
+                transition={{ duration: 0.8, delay: 0.5 }} 
+              />
 
               {/* Connecting Line */}
-              <path d={pathD} fill="none" stroke="#4f46e5" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              <motion.path 
+                d={pathD} 
+                fill="none" 
+                stroke="#4f46e5" 
+                strokeWidth="3" 
+                strokeLinecap="round" 
+                strokeLinejoin="round" 
+                initial={{ pathLength: 0 }} 
+                animate={isInView ? { pathLength: 1 } : { pathLength: 0 }} 
+                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }} 
+              />
 
               {/* Data points */}
               {points.map((p, idx) => (
                 <g key={idx} className="chart-marker">
-                  <circle cx={p.x} cy={p.y} r="5" fill="#ffffff" stroke="#4f46e5" strokeWidth="2.5" />
+                  <motion.circle 
+                    cx={p.x} 
+                    cy={p.y} 
+                    r="5" 
+                    fill="#ffffff" 
+                    stroke="#4f46e5" 
+                    strokeWidth="2.5" 
+                    initial={{ r: 0, opacity: 0 }} 
+                    animate={isInView ? { r: 5, opacity: 1 } : { r: 0 }} 
+                    transition={{ delay: 0.8 + idx * 0.1 }} 
+                  />
                   {/* Tooltip value */}
                   <text
                     x={p.x}
@@ -177,11 +209,15 @@ export default function PaymentOverview({ setActiveTab }) {
           </Typography>
           
           <List disablePadding>
-            {transactions.map((tx) => {
+            {transactions.map((tx, index) => {
               const isReceived = tx.type === 'received';
               return (
                 <ListItem
                   key={tx.id}
+                  component={motion.li}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
                   disableGutters
                   sx={{
                     py: 1,

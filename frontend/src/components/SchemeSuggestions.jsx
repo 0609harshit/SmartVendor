@@ -9,6 +9,9 @@ import {
   Chip,
 } from '@mui/material';
 import { Celebration, StarBorder, ArrowForward } from '@mui/icons-material';
+import { motion } from 'framer-motion';
+import { hover, tap } from '../motion';
+import { StaggerGroup, StaggerItem } from '../AnimatedComponents';
 import { festivalSchemes } from '../mockData';
 
 export default function SchemeSuggestions({ onApplyScheme, setActiveTab }) {
@@ -27,12 +30,15 @@ export default function SchemeSuggestions({ onApplyScheme, setActiveTab }) {
         sx={{ pb: 1 }}
       />
       <CardContent sx={{ p: 3, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
-        <Grid container spacing={3} sx={{ mb: 2 }}>
-          {festivalSchemes.map((scheme) => (
-            <Grid item xs={12} sm={6} md={4} key={scheme.id}>
-              <Box
-                sx={{
-                  p: 2.5,
+        <StaggerGroup>
+          <Grid container spacing={3} sx={{ mb: 2 }}>
+            {festivalSchemes.map((scheme) => (
+              <Grid item xs={12} sm={6} md={4} key={scheme.id}>
+                <StaggerItem style={{ height: '100%' }}>
+                  <motion.div whileHover={hover.card} whileTap={tap.card} style={{ height: '100%' }}>
+                    <Box
+                      sx={{
+                        p: 2.5,
                   height: '100%',
                   borderRadius: 3.5,
                   border: '1.5px dashed',
@@ -116,10 +122,13 @@ export default function SchemeSuggestions({ onApplyScheme, setActiveTab }) {
                 >
                   {scheme.buttonText}
                 </Button>
-              </Box>
-            </Grid>
-          ))}
-        </Grid>
+                    </Box>
+                  </motion.div>
+                </StaggerItem>
+              </Grid>
+            ))}
+          </Grid>
+        </StaggerGroup>
         
         {/* Footer Actions */}
         <Box sx={{ mt: 'auto', pt: 2, display: 'flex', justifyContent: 'flex-end', borderTop: '1px solid #f1f5f9' }}>

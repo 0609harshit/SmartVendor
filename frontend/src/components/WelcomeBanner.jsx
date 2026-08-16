@@ -1,6 +1,8 @@
 import { Box, Typography, Button, Card, CardContent } from '@mui/material';
 import { Add, SwapHoriz } from '@mui/icons-material';
 import { vendorProfile } from '../mockData';
+import { motion } from 'framer-motion';
+import { fadeUp } from '../motion';
 
 export default function WelcomeBanner({ onAddProduct, onLendProduct }) {
   // Determine greeting based on current time
@@ -23,30 +25,48 @@ export default function WelcomeBanner({ onAddProduct, onLendProduct }) {
       }}
     >
       {/* Decorative Background Graphics */}
-      <Box
-        sx={{
+      <motion.div
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 6, ease: 'easeInOut', repeat: Infinity }}
+        style={{
           position: 'absolute',
           top: -20,
           right: -20,
           width: 200,
           height: 200,
-          borderRadius: '50%',
-          background: 'rgba(255, 255, 255, 0.05)',
           pointerEvents: 'none',
         }}
-      />
-      <Box
-        sx={{
+      >
+        <Box
+          sx={{
+            width: '100%',
+            height: '100%',
+            borderRadius: '50%',
+            background: 'rgba(255, 255, 255, 0.05)',
+          }}
+        />
+      </motion.div>
+      <motion.div
+        animate={{ y: [0, 6, 0] }}
+        transition={{ duration: 8, ease: 'easeInOut', repeat: Infinity }}
+        style={{
           position: 'absolute',
           bottom: -50,
           right: 100,
           width: 150,
           height: 150,
-          borderRadius: '50%',
-          background: 'rgba(255, 255, 255, 0.03)',
           pointerEvents: 'none',
         }}
-      />
+      >
+        <Box
+          sx={{
+            width: '100%',
+            height: '100%',
+            borderRadius: '50%',
+            background: 'rgba(255, 255, 255, 0.03)',
+          }}
+        />
+      </motion.div>
       
       <CardContent sx={{ p: { xs: 3, sm: 4, md: 5 }, position: 'relative', zIndex: 1 }}>
         <Box
@@ -58,7 +78,8 @@ export default function WelcomeBanner({ onAddProduct, onLendProduct }) {
             gap: 3,
           }}
         >
-          <Box>
+          <motion.div variants={fadeUp} initial="hidden" animate="visible">
+            <Box>
             <Typography
               variant="h4"
               component="h1"
@@ -82,9 +103,11 @@ export default function WelcomeBanner({ onAddProduct, onLendProduct }) {
             >
               Here's what's happening with your business today. Monitor your equipment listings, lending schedules, and pending settlements.
             </Typography>
-          </Box>
+            </Box>
+          </motion.div>
 
           <Box sx={{ display: 'flex', gap: 2, width: { xs: '100%', sm: 'auto' } }}>
+            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} style={{ flex: 1, display: 'flex' }}>
             <Button
               variant="contained"
               startIcon={<Add />}
@@ -107,7 +130,9 @@ export default function WelcomeBanner({ onAddProduct, onLendProduct }) {
             >
               Add Product
             </Button>
+            </motion.div>
             
+            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} style={{ flex: 1, display: 'flex' }}>
             <Button
               variant="outlined"
               startIcon={<SwapHoriz />}
@@ -131,6 +156,7 @@ export default function WelcomeBanner({ onAddProduct, onLendProduct }) {
             >
               Lend Product
             </Button>
+            </motion.div>
           </Box>
         </Box>
       </CardContent>

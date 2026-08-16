@@ -1,7 +1,9 @@
-import React from 'react';
+
 import { Card, CardHeader, CardContent, Typography, Box, Stack, Divider } from '@mui/material';
 import { LightbulbOutlined, AutoAwesomeOutlined, TrendingUp, Celebration } from '@mui/icons-material';
 import { smartSuggestions } from '../mockData';
+
+import { StaggerGroup, StaggerItem } from '../AnimatedComponents';
 
 const getSuggestionIcon = (type) => {
   switch (type) {
@@ -42,6 +44,8 @@ export default function SmartSuggestions() {
           py: 0.25,
           px: 1,
           borderRadius: 2,
+          '@keyframes shimmer': { '0%': { opacity: 0.7 }, '50%': { opacity: 1 }, '100%': { opacity: 0.7 } },
+          animation: 'shimmer 3s ease-in-out infinite'
         }}
       >
         <AutoAwesomeOutlined sx={{ color: 'primary.main', fontSize: 12 }} />
@@ -60,10 +64,11 @@ export default function SmartSuggestions() {
         sx={{ pb: 1 }}
       />
       <CardContent sx={{ p: 2.5, flexGrow: 1 }}>
-        <Stack spacing={2}>
-          {smartSuggestions.map((s, idx) => (
-            <React.Fragment key={s.id}>
-              <Box
+        <StaggerGroup>
+          <Stack spacing={2}>
+            {smartSuggestions.map((s, idx) => (
+              <StaggerItem key={s.id}>
+                <Box
                 sx={{
                   display: 'flex',
                   gap: 1.5,
@@ -100,10 +105,11 @@ export default function SmartSuggestions() {
                   </Typography>
                 </Box>
               </Box>
-              {idx < smartSuggestions.length - 1 && <Divider sx={{ opacity: 0.5 }} />}
-            </React.Fragment>
-          ))}
-        </Stack>
+                {idx < smartSuggestions.length - 1 && <Divider sx={{ opacity: 0.5 }} />}
+              </StaggerItem>
+            ))}
+          </Stack>
+        </StaggerGroup>
       </CardContent>
     </Card>
   );
